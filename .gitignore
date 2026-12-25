@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.wav
+*.mp3
+*.flac
+*.aif
+*.aiff
+*.tmp
+*.log
