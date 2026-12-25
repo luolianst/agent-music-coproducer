@@ -1,92 +1,92 @@
-# 参考曲对齐与轻量多风格听感入门地图
+# Reference-First Alignment & Lightweight Style Map
 
-面向不懂乐理的新手，最有效的沟通锚点从来不是术语，而是耳朵里已经熟悉的音乐记忆。本文件不写音乐史、不堆调式名词、不写死单一 BPM，只做一张「听感 → 声音骨架 → 避坑」的轻量翻译卡。
+For creators without music theory training, the fastest communication anchor is never jargon—it is a song already living in their memory. This file skips music history, modal theory, and rigid BPM rules, acting purely as a "feel → sonic skeleton → common traps" translator.
 
-## 一、主路径：参考曲对齐法（Reference-First）
+## 1. Primary Path: Reference-First
 
-只要用户能说出 1–2 首自己喜欢或想靠近的歌，就**优先走参考曲，不讲风格教科书**。
+Whenever the user can name 1–2 songs they like or want to nod toward, **start from the reference instead of a style textbook**.
 
-引导时用大白话问清 3 个问题：
-- 你最喜欢这首歌的**哪一段 / 哪几秒**？（比如副歌刚冲出来的瞬间，还是前奏安静铺开的感觉？）
-- 你想借它的什么？是**速度与律动体感**、**音色质感和厚薄**，还是**情绪起伏（前面克制、后面敞开）**？
-- 你**不想像**它的哪一点？（往往比“想要什么”更好答。）
+Ask three plain questions:
+- Which **exact moment or few seconds** do you love most? (e.g., the second the chorus opens up, or the quiet intro mood?)
+- What do you want to borrow—**tempo & groove feel**, **tone/thickness**, or **energy arc** (restrained verse into wide chorus)?
+- What do you **not** want it to sound like? *(Often easier to answer than "what do you want.")*
 
-不会听参考曲也没关系，可以顺手给新手 **3 个通用抓手**：
-1. 听它**进副歌前那一秒**是怎么蓄力或留白的；
-2. 数一下它**最炸的时候**同时到底有几个主要声音在抢耳朵；
-3. 听它的**低音**是稳稳拖着长音托底，还是跟着鼓点一起跳。
+If they struggle to unpack a reference song, offer **3 quick listening hooks**:
+1. Listen to the **last second before the chorus**—how does it pull back or build tension?
+2. Count how many **main sounds** actually fight for attention at the loudest moment.
+3. Notice whether the **low end** holds long steady notes underneath or bounces with the drums.
 
-对齐后，把听感翻译成当下能落地的声部职责、节奏体感和密度安排——**只借感觉与结构思路，不照抄具体旋律与编曲细节**。
+Translate those impressions into part roles, groove feel, and density—**borrow mood and architecture only, never copy melodies or exact arrangements**.
 
-## 二、兜底路径：轻量多风格听感入门地图
+## 2. Fallback Path: 7 Zero-Jargon Style Cards
 
-当用户连参考曲都一时想不起、只知道模糊情绪时，用下面的大白话卡片快速找锚点：
+When the user cannot recall a reference track yet and only has a vague mood, use these plain-language cards to find a starting anchor:
 
-### 流行 / J-Pop
-- **听感画面**：主旋律抓耳、故事感清楚，常有“主歌铺垫 → 预副歌蓄力 → 副歌敞开”的情绪推进。
-- **律动性格**：稳中带推力，副歌常靠切分、提前抢拍或鼓点加密把情绪托起来。
-- **核心声音角色 & 最该留白处**：前景人声/主旋律 + 托底钢琴或清音吉他 + 稳住律动的鼓与贝斯；**最忌讳在副歌前就把中频全塞满**，留给主旋律呼吸和冲出的空间。
-- **核心音色介入时机**：先用顺手的钢琴或清音吉他把旋律和结构站稳；若后续换了正式钢琴或主伴奏音色，记得按段落重校响度，别埋没副歌。
-- **新手最常踩的 2 个坑**：① 副歌一上来就堆满所有乐器，结果旋律反而听不清（多半是角色抢戏与遮蔽，不是音符不够）；② 旋律提前抢拍了，伴奏却还死守整拍网格，听起来各玩各的。
-- **听参考曲抓手**：留意它主歌和副歌的“厚薄反差”，以及进副歌前最后一拍有没有短暂抽空或过门推进。
+### Pop / J-Pop
+- **Feel & picture**: Memorable vocal/lead hook and clear story arc—"verse sets scene → pre-chorus lifts → chorus opens wide."
+- **Groove character**: Steady forward push; choruses often lift via syncopation, early anticipations, or busier drums.
+- **Core roles & space to leave**: Foreground lead + supporting piano/clean guitar + tight drums & bass. **Never cram the midrange before the chorus**—save room for the hook to burst out.
+- **Core sound timing**: Lock melody and form on a comfortable piano or clean guitar first; if swapping to a final hero piano/keys later, rebalance per section so the chorus stays clear.
+- **Top 2 beginner traps**: (1) Stacking every instrument at chorus bar 1 until the lead disappears (masking, not missing notes); (2) Leaving chords/drums on a stiff grid while the melody anticipates early.
+- **Reference hook**: Notice the "thin-to-wide" contrast from verse to chorus, and whether the final beat before the chorus briefly drops out.
 
-### 摇滚 / 乐队感
-- **听感画面**：直接、有冲劲和排练室里的现场呼吸感，能量靠真人演奏的力度和咬合推出来。
-- **律动性格**：强调鼓、贝斯、吉他三者死死咬住重音与切分，允许一点人性化的前后松紧，别像节拍器机器。
-- **核心声音角色 & 最该留白处**：有动态的鼓组 + 紧实厚重的贝斯 + 扫弦/失真吉他 + 主唱或主奏吉他；**最忌讳低频和中低频铺满持续音垫**，会让乐队冲劲瞬间发糊。
-- **核心音色介入时机**：**鼓和吉他（尤其扫弦触发与可奏音域）建议早定**，它们直接决定节奏写法能不能成立；铺底或装饰音色可以晚点再换。
-- **新手最常踩的 2 个坑**：① 吉他扫弦听起来“像假机关枪/只响音头/糊成一长音”——往往是触发模式或门长不对，不是和弦写错了；② 整首鼓都一样猛，真到高潮反而炸不起来（少了松紧对比）。
-- **听参考曲抓手**：听失真吉他一进来时，贝斯是怎么跟底鼓咬合的，以及鼓手怎么靠收掉镲片或换过门制造“放开”的感觉。
+### Rock / Band Energy
+- **Feel & picture**: Direct, punchy, rehearsal-room energy driven by real player dynamics and tight lock.
+- **Groove character**: Drums, bass, and guitars lock hard onto shared accents and syncopation, keeping slight human push/pull instead of robot precision.
+- **Core roles & space to leave**: Dynamic drum kit + tight weighty bass + strummed/driven guitars + vocal or lead guitar. **Avoid washing the low-mids in sustained synth pads**—they kill band punch instantly.
+- **Core sound timing**: **Lock drums and guitars (especially strum trigger mode and range) early**, since they dictate playable writing; secondary pads or ear candy can wait.
+- **Top 2 beginner traps**: (1) Guitar strums sounding like a machine gun, blippy attacks, or smeared sustain—usually trigger mode or gate length, not wrong chords; (2) Drums pounding at 100% the whole song so the climax has nowhere left to go.
+- **Reference hook**: Notice how bass locks to the kick when distorted guitars enter, and how drummers pull hats back before opening up.
 
-### 电子 / EDM / Bass 类
-- **听感画面**：音色质感与律动本身就是主角，像戴上耳机被推着走，强调空间反差、蓄力与爆发。
-- **律动性格**：精准而有弹性的驱动力，常靠四拍稳踩向前推，或用半拍错位、碎拍与瞬态拉出张力。
-- **核心声音角色 & 最该留白处**：有冲击力的底鼓与反拍打击 + 承载能量的低音/Sub + 记忆点合成器主奏或采样 + 推进用的过渡音效；**最忌讳把多层音色全挤在同一音域和中间声场**，越叠越闷。
-- **核心音色介入时机**：**核心低音和主奏音色别拖到最后才换**——它们的包络、调制和质感本身就是旋律与律动的一部分；次要装饰 FX 可以晚定。
-- **新手最常踩的 2 个坑**：① 觉得不够炸就疯狂往上叠同类层，结果变得呆板浑浊（真正该做的是拉开音域、做减法、分清远近）；② 把所有声音都挂满长混响，底鼓和快节奏瞬间糊成一团。
-- **听参考曲抓手**：听它爆发（Drop）前那一两秒怎么把能量收紧又放开，以及最响的段落里到底只有哪两三个声音在扛大梁。
+### Electronic / EDM / Bass
+- **Feel & picture**: Sound design and movement *are* the star—headphone momentum built on contrast, tension, and release.
+- **Groove character**: Tight elastic drive—steady four-on-the-floor push, half-time snap, or breakbeats creating physical bounce.
+- **Core roles & space to leave**: Punchy kick & off-beat percussion + Sub/energy bass + signature synth lead/sample + transition FX. **Avoid piling layers into the exact same register and center field**—more layers just sound duller.
+- **Core sound timing**: **Do not delay core bass and lead patches until the end**—their envelopes and modulation *are* the melody and groove; decorative FX can wait.
+- **Top 2 beginner traps**: (1) Adding more similar layers when a drop feels weak (spread octaves, cut clutter, create depth instead); (2) Soaking every track in long reverb until fast grooves smear into soup.
+- **Reference hook**: Listen to the 1–2 seconds right before the drop—how energy tightens up—and count how few main voices carry the loudest bars.
 
-### 说唱 / Hip-Hop
-- **听感画面**：松弛或冷峻的律动口袋（Pocket），听着让人忍不住跟着晃头，空间专门让给人声语气。
-- **律动性格**：节奏重音干脆有弹性，常带微小的摇摆或反拍留白，靠鼓点和低音之间的空隙制造晃动感。
-- **核心声音角色 & 最该留白处**：抓地力强的底鼓与脆军鼓 + 有弹性的低音/808 + 极简但有记忆点的循环动机（钢琴/采样/合成器）；**最忌讳伴奏写太满太花**，一塞满人声就失去律动呼吸。
-- **核心音色介入时机**：**底鼓和低音（或核心采样动机）早点听对味**，整首歌的氛围和晃动感全靠它们定基调；辅助点缀音色随时可换。
-- **新手最常踩的 2 个坑**：① 旋律写得太密集抢了主角戏份（说唱伴奏常常“少即是多”）；② 低音和底鼓同时砸在同一低频区互相抵消，导致单听挺大、合在一起发软发糊。
-- **听参考曲抓手**：试着把脑海里的人声静音，光听它的伴奏——看它到底用了多么简单的几样东西，就撑住了整首歌的晃动感。
+### Hip-Hop / Rap
+- **Feel & picture**: A relaxed or cold rhythmic pocket that makes your head nod, built to frame vocal attitude.
+- **Groove character**: Dry, bouncy hits with subtle swing or off-beat space—pocket lives in the gaps between kick, snare, and bass.
+- **Core roles & space to leave**: Grounded kick & crisp snare + bouncy bass/808 + one simple, sticky loop (keys/sample/synth). **Keep the beat spacious**—busy arrangements suffocate vocal phrasing.
+- **Core sound timing**: **Dial in kick, bass/808, or core sample vibe early**—they carry the whole mood; ear candy stays flexible.
+- **Top 2 beginner traps**: (1) Overwriting dense melodies that upstage the lead; (2) Letting kick and bass collide in the same sub band so both sound loud solo yet weak together.
+- **Reference hook**: Imagine muting the vocal and hear how few elements carry the entire groove.
 
-### R&B / 灵魂乐
-- **听感画面**：深夜戴耳机时的温暖、丝滑与松弛，情绪细腻不硬冲，带着一点慵懒的摇摆。
-- **律动性格**：微微拖后、不那么死板的律动弹性，强调句尾呼吸和声部之间的你来我往。
-- **核心声音角色 & 最该留白处**：圆润有弹性的鼓点 + 会走动的温暖贝斯 + 色彩细腻的电钢/清音吉他和弦 + 贴耳人声或点缀；**最忌讳把所有音符量化得绝对整齐**，一死板味道就全没了。
-- **核心音色介入时机**：骨架期可以用中性电钢/钢琴先听和弦色彩；需要打磨丝滑感时，**鼓组质感和电钢/贝斯的温润度**比花哨效果更值得早点敲定。
-- **新手最常踩的 2 个坑**：① 钢琴/电钢听起来“僵硬像电子琴”——往往是力度千篇一律、起落太齐，不是和弦色彩不好；② 混响太重、低频太肥，把原本高级的松弛感拖成一滩泥。
-- **听参考曲抓手**：听它的军鼓或 hi-hat 是不是比节拍器略微“懒半拍”，以及贝斯在和弦切换间怎么轻轻滑过去。
+### R&B / Soul
+- **Feel & picture**: Late-night headphones warmth—silky, unhurried, nuanced without forcing impact.
+- **Groove character**: Slightly laid-back pocket with breathy phrase endings and call-and-response between instruments.
+- **Core roles & space to leave**: Warm rounded drums + melodic moving bass + colorful electric piano/clean guitar chords + intimate lead. **Avoid hard-quantizing everything straight**—stiffness erases the vibe.
+- **Core sound timing**: Sketch harmony on a neutral EP/piano; once refining feel, **drum texture and warm EP/bass tone** matter far more than flashy plugins.
+- **Top 2 beginner traps**: (1) Keys sounding stiff like a toy organ (flat velocities and exact grid timing, not bad chords); (2) Heavy reverb and bloated lows turning silky warmth into mud.
+- **Reference hook**: Hear whether the snare or hi-hat sits slightly "lazy" behind the click, and how the bass slides gently between chord changes.
 
-### 民谣 / 乡村 / 原声
-- **听感画面**：仿佛坐在对面弹唱的真实讲述感，空气干净自然，靠细微力度和停顿打动人。
-- **律动性格**：贴合人声叙事的自然呼吸感，可以轻快摇摆，也可以留出轻微的速度松紧，切忌机械僵硬。
-- **核心声音角色 & 最该留白处**：清澈的原声木吉他或钢琴 + 柔和的低音托底 + 轻量打击或干脆不加鼓 + 贴耳人声；**最忌讳叠一堆厚重合成器铺底和大厅混响**，会立刻丢掉亲切真实感。
-- **核心音色介入时机**：**原声吉他/主伴奏的真实感与力度响应**比较关键，如果占位声音太塑料会让人误判编曲好坏，可以在骨架站稳后早点选定顺手的音色。
-- **新手最常踩的 2 个坑**：① 分解和弦听起来“像八音盒或廉价 MIDI”——多半是力度没起伏、音符机械齐整，而不是走向太简单；② 总觉得“太单薄”就硬塞满配器，其实这一类里安静留白本身就是力量。
-- **听参考曲抓手**：听它在人声唱到轻处和重处时，吉他或钢琴是怎么跟着收轻或放开的，以及伴奏到底有多干净。
+### Folk / Country / Acoustic
+- **Feel & picture**: Intimate across-the-room storytelling—clean air, honest touch, and expressive pauses.
+- **Groove character**: Breathing along with the vocal phrase—gentle swing or subtle tempo rubato beats robotic steadiness.
+- **Core roles & space to leave**: Clear acoustic guitar or piano + gentle low end + light percussion (or no drums) + close vocal. **Avoid burying it under thick synth pads or huge hall reverb**.
+- **Core sound timing**: **Touch-responsive acoustic guitar or main keys** matter fairly early—a plastic placeholder can make good writing sound cheap.
+- **Top 2 beginner traps**: (1) Arpeggios sounding like a stiff music box (uniform velocities/timing, not overly simple chords); (2) Cramming extra layers out of fear of sounding "thin"—quiet space *is* the power here.
+- **Reference hook**: Notice how lightly the guitar or piano plays when the vocal whispers, and how open the mix remains.
 
-### 原声 / 管弦 / 影视配乐
-- **听感画面**：自带镜头与画面感，通过声部进退、强弱起伏和音区扩张讲一个情绪故事。
-- **律动性格**：从自由舒展的呼吸到紧迫的进行曲推进都可能出现，重在层次接力和动态张力，而不是死守同一拍型。
-- **核心声音角色 & 最该留白处**：低音弦乐/低铜管打地基 + 中音区托住厚重情绪 + 高音弦乐/木管/钢琴勾勒画面 + 打击乐推动转折；**最忌讳所有声部挤在同一个中音区同时齐砸**。
-- **核心音色介入时机**：**必要奏法（连奏、短弓、强弱表情）要早定**，同样一段谱子换不同奏法听感天差地别；非核心装饰声部可以先用占位音色。
-- **新手最常踩的 2 个坑**：① 弦乐“像电子琴/廉价游戏 MIDI”——优先查奏法切换、动态起伏和音长连接是否真起了作用，别急着怀疑旋律；② 想做宏大紧张感却往同音域死命叠层，其实拉开高低八度和节奏对比才管用。
-- **听参考曲抓手**：闭眼听它是先由哪个小声部轻轻铺垫画面，高潮转折前怎么把声音收窄、再在哪个拍点一下把高低音区全部拉开。
+### Orchestral / Cinematic / Soundtrack
+- **Feel & picture**: Built-in camera motion—telling an emotional story through instrument handoffs, dynamic swells, and expanding range.
+- **Groove character**: Spans free-breathing themes to urgent marches; driven by tension relays and dynamic arcs rather than one repeating beat loop.
+- **Core roles & space to leave**: Low strings/brass foundation + midrange emotional bed + high strings/woods/piano picture + percussion turns. **Never bunch every section into the same mid octave at once**.
+- **Core sound timing**: **Decide key articulations (legato, spiccato, dynamics) early**—the same MIDI transforms across articulations; background ornaments can use placeholders.
+- **Top 2 beginner traps**: (1) Strings sounding like a cheap keyboard (usually missing articulation switches, expression curves, or connected note lengths); (2) Stacking mid-range unison for "epicness" instead of opening high/low octaves and rhythmic contrast.
+- **Reference hook**: Close your eyes and track which small voice opens the scene, how it narrows before the climax, and the exact beat both high and low registers burst wide.
 
-## 三、混搭风格怎么用（跨界提示）
+## 3. Blending Styles (Cross-Genre Rule)
 
-现实里的创作很少乖乖待在单一标签里——比如“管弦叙事 + 电子爆发”或“流行结构 + 摇滚乐队”。别硬套模板，用最省力的两步组合法：
+Real songs rarely stay inside one label (e.g., "cinematic orchestral + electronic drop" or "pop arc + rock band"). Skip rigid hybrids and use a two-step split:
 
-1. **选 1 个风格定骨架**：决定整首歌的段落推进、速度性格和核心律动（谁负责推着歌往前走）。
-2. **选 1 个风格定色彩**：决定关键音色质感、空间远近和情绪张力。
+1. **Pick 1 style for the skeleton**: Defines section arc, tempo feel, and driving groove.
+2. **Pick 1 style for the color**: Defines key textures, space, and emotional edge.
 
-遇到两套声音打架时，**让位于负责当前段落情绪主角的那一套**（例如前面以管弦叙事为主，电子先退到背景；后面电子爆发为主，管弦退成托底或切出空间），不需要从头到尾两种风格同时抢话筒。
+Whenever the two worlds clash, **yield to whichever style leads the emotion in that section**—both do not need the microphone at once.
 
-## 四、外部进阶知识库（可选）
+## 4. Optional External Knowledge Base
 
-本地图仅服务冷启动，保持极轻原创、零版权负担。如果用户本地恰好维护了更深入的个人乐理/编曲知识库，可在需要查专业技法时按用户指示外部挂载读取，不与本 Skill 核心耦合。
+This map stays deliberately light, original, and free of copyright baggage. If the user maintains a deeper personal theory or arrangement library locally, mount and read it externally only when asked—keep it decoupled from this core Skill.

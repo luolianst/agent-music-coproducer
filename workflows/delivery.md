@@ -1,27 +1,27 @@
-# 导出与交付前底线核验
+# Pre-Export & Delivery Baseline Checks
 
-仅在用户准备导出试听成品、打包交接，或打算正式封版交付时读取本文件。
+Read this file only when exporting a listening bounce, packaging a handoff, or preparing a final release master.
 
-## 1. 技术底线核查（防止“白导一遍”）
+## 1. Technical Floor (Prevent Wasted Exports)
 
-在交给用户定稿前，逐项核实最容易翻车的客观问题：
+Before handing off a "final" file, verify the failure points that slip past quick glances:
 
-- **应发声轨道是否全部真实出声**：排查误静音、误冻结、未加载完或需要人工解锁的插件、误触切换键（keyswitch）导致的静音，以及冷/热导出结果不一致引起的**漏轨**。不能仅凭“工程里有轨”或“导出命令返回成功”就下结论。
-- **起止与尾音完整**：检查开头第一拍有没有被硬吞音头，结尾的混响/延音尾音是否被突然截断；留出干净合理的起止呼吸。
-- **响度与防削波余量**：检查是否存在明显削波（Clipping）以及 **True Peak（真峰值）** 是否越过安全余量（避免转码成流媒体压缩格式时爆音破音）。**注意**：不要把某个广播标准（如 -23 LUFS）强套成所有音乐作品的统一目标，响度服务于曲风与发布场景。
-- **格式与基础参数**：确认采样率、位深、声道布局及文件时长符合用户本次用途（例如发给朋友试听、上传平台、或交由他人继续混音）。
+- **Every intended track actually plays**: Rule out accidental mutes, unintended freezes, unloaded or activation-locked plugins, keyswitch-silenced notes, and **missing tracks** caused by cold/warm export differences. Never assume "it's in the project / tool returned OK" means it rendered audibly.
+- **Clean start & intact tails**: Make sure beat 1's transient is not clipped off and reverb/sustain tails are not chopped abruptly at the end. Leave natural breathing room.
+- **Loudness & True Peak headroom**: Check for clipping and verify **True Peak** safety margin so lossy streaming codecs do not distort. **Do not** force one broadcast target (like -23 LUFS) onto every genre—loudness serves the music and platform.
+- **Format & basic specs**: Confirm sample rate, bit depth, channel layout, and duration match the intended use (friend review, streaming upload, or external mixing stem delivery).
 
-## 2. 留足可编辑退路（按需提醒）
+## 2. Keep Editable Escape Hatches (Remind as Needed)
 
-音乐交付不只是得到一个立体声 WAV，也要保证以后想微调时改得动。根据用户需求顺手提醒备份：
+Delivery is more than one stereo WAV—make sure future tweaks stay possible:
 
-- **最终立体声成品**（与对应版本号/导出时间对应清楚）；
-- **可编辑工程文件备份**（尽量保留与成品同一状态的版本快照，避免后续手改覆盖后找不到定稿）；
-- **关键 MIDI 或干/湿分轨（stems）**（若后续要找人混音、换音源或跨 DAW 迁移，确保各轨起止对齐）；
-- **插件与预设记录**（如果用到第三方插件或采样库，留一份清单提醒哪些音色依赖本机授权，避免换机打不开）。
+- **Final stereo bounce** (clearly tied to version/date);
+- **Editable project snapshot** matching that exact bounce (preventing later edits from overwriting the approved state);
+- **Key MIDI or dry/wet stems** aligned to bar 1/same start time (if handing off to a mixer, swapping sounds, or moving DAWs);
+- **Plugin & preset notes** flagging any third-party licenses required on another machine.
 
-## 3. 封版权归创作者
+## 3. Final Sign-Off Belongs to the Creator
 
-- 技术指标全绿只代表“导出文件没有硬伤”，**不代表作品好听或可以定稿**。
-- 正式封版前，始终由创作者用耳朵做最后一次确认；遇到需要用户自己试听的外放/耳机/跨设备检查，如实说明哪些只能人耳判断。
-- 未经用户明确许可，不擅自将工程、干声或成品音频上传或外发至外部服务。
+- Clean technical numbers only prove "no obvious export bugs"—**never that the song is artistically ready**.
+- Always leave final approval to the creator's own ears, and state clearly which checks (speakers, earbuds, phone translation) require human listening.
+- Never upload or send private projects, stems, or mixes to external services without explicit human permission.

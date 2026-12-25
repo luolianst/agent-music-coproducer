@@ -1,33 +1,33 @@
-# 环境识别与自然降级
+# Environment Probing & Graceful Degradation
 
-首次进入工程或切换宿主时，先快速识别两件事，不假设所有 DAW 和 Agent 都具备同等能力。
+When entering a project or switching hosts, probe two things first. Never assume every DAW and Agent shares the same capabilities.
 
-## 1. 先识别两类核心能力
+## 1. Probe Two Core Capabilities
 
-1. **可靠撤回能力**
-   - 宿主有可验证的原子 `undo`/`redo` 或历史回档（如 `tsov` 命令层、配好 Undo Block 的 REAPER）→ **优先直接在原工程就地修改**，直接在宿主试听，不绕道建副本再合并。
-   - 宿主无可靠撤回，或外部操作可能不可逆覆盖工程 → **先保留可回退备份**再动文件，并明示风险。
-2. **控制、渲染与听音通道**
-   - 能否读写工程/MIDI/混音参数？
-   - 能否触发无头局部/分轨音频渲染并测量电平/响度？
-   - 当前 Agent/模型本身是否支持原生音频输入（或看带声录屏），还是只能读文字/指标？
-   - 是否支持开启干净上下文的子代理执行 `/review`？
+1. **Reliable undo**
+   - The host offers verifiable atomic `undo`/`redo` or history rollback (e.g., `tsov`'s command layer, REAPER with explicit Undo Blocks) → **edit the live project in place** and audition directly instead of spawning preview copies.
+   - The host lacks reliable undo, or an external action risks irreversible overwrite → **keep a reversible backup first** and state the risk plainly.
+2. **Control, render & listening channels**
+   - Can you read/write project state, MIDI, or mix parameters?
+   - Can you trigger headless section/stem renders and inspect levels/loudness?
+   - Does the active Agent/model accept native audio input (or video with audio), or only text and metrics?
+   - Can you spawn a clean-context subagent for `/review`?
 
-## 2. 按能力自然降级（不给 DAW 贴一刀切标签）
+## 2. Degrade by Capability (Not Rigid DAW Labels)
 
-同一款宿主在不同配置下能力不同，按单项能力组合决定工作方式：
+The same DAW behaves differently depending on setup. Pick the mode matching verified capabilities:
 
-| 档态 | 典型特征 | 推荐工作法 |
+| Tier | Typical Capabilities | Recommended Workflow |
 | --- | --- | --- |
-| **完整闭环** | 可读写工程 + 可靠撤回 + 可局部/分轨渲染（如 `tsov`、配好成熟脚本桥的 REAPER） | 原工程就地修改、局部渲染验证、新鲜耳朵子代理 `/review` + 客观核验 |
-| **半闭环** | 可控部分音符/混音参数，但缺通用无头离线渲染（如 Ableton Live Max for Live 桥） | 操控能可靠控制的部分；渲染试听与导出短样由人完成并回传 |
-| **听音共创** | 无稳定外部工程桥，或商业宿主接口受限（如默认状态下的 FL Studio / Cubase / Logic Pro） | 不强绑脆弱注入桥；主打短样/录屏听审、诊断建议，需要加声部时给可拖入 MIDI 或简短操作步骤 |
+| **Full closed loop** | Read/write project + reliable undo + local/stem render (e.g., `tsov`, REAPER with mature script bridge) | In-place edits, section renders for verification, clean-context subagent `/review` + objective checks |
+| **Partial loop** | Control some clips/MIDI/params, but no headless offline render (e.g., Ableton Live Max for Live bridge) | Automate what works reliably; have the human render short clips and send them back |
+| **Audio co-creation** | No stable external bridge or restricted commercial API (e.g., default FL Studio / Cubase / Logic Pro) | Skip fragile UI injection bridges; review 10–30s WAVs or audio screen recordings, and return drag-ready MIDI or brief manual steps |
 
-如果某项操作在当前环境走不通，直接降到下一档说明原因，**不要伪装成闭环已完成**。
+When a path does not work in the current setup, drop cleanly to the next tier and explain why. **Never fake a closed loop.**
 
-## 3. 诚实边界
+## 3. Honesty Boundary
 
-- 没真正听到音频（模型不支持音频输入，或未收到导出文件）时，必须明说本次判断仅基于谱面、文字描述或数值指标，不假装“听过了”。
-- 没实际写入或宿主未确认保存时，不报告“已改完/已保存”。
-- 工具返回成功不等于插件已正常出声——涉及导出、换音源或静音修复时，尽量以实际音频电平或人耳试听为准。
-- 涉及付费、插件授权弹窗解锁、账号登录或把私人工程发往外部服务时，停下来交由用户处理，不尝试绕过。
+- If you did not actually hear audio (no audio modality, or no rendered clip provided), say plainly that your feedback is based on MIDI/score, text, or metrics only—never pretend you listened.
+- Never report "saved / updated" until the write succeeded and the host confirmed it.
+- Tool success does not prove audio came out—verify instrument swaps, unmutes, and exports via audio levels or real playback.
+- Pause and hand off to the human for purchases, plugin activation/unlock windows, logins, or uploading private projects to external services.

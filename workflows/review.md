@@ -1,48 +1,48 @@
-# `/review` 主动评审：Fresh Ears 三段式流程
+# `/review`: 3-Stage Fresh Ears Workflow
 
-仅在用户主动触发 `/review` 或明确要求“帮我整体听听/评审一下”时进入本流程。平时连续创作不要主动套用。
+Enter this workflow only when the user explicitly triggers `/review` or asks for an overall/section listen-through. Never run it unprompted during routine flow.
 
-## 为什么拆成三段
+## Why Split into Three Stages
 
-主会话陪用户改了几轮之后，很容易带着“沉没成本滤镜”自我合理化，也容易把主观听感和技术指标混在一起。把“听”和“核验”拆开，能尽量保留第一次听到这首歌时的清醒耳朵。
+After several rounds of edits, the main session accumulates sunk-cost bias—justifying its own choices and blurring subjective taste with objective facts. Splitting **listening** from **verification** preserves the clarity of hearing the track for the first time.
 
-## 三段式流程
+## The Three Stages
 
-### 第一步：主会话定当前进度与评审方向
+### Stage 1: Main Session Sets Stage & Review Focus
 
-先快速确认作品当前所处的制作阶段，并据此划定本次 `/review` 的重心（不要拿母带标准苛求一段刚搭好的骨架）：
+Identify the track's current production stage so the critique matches reality (never judge a rough sketch by mastering standards):
 
-- **灵感 / 旋律期**：重心在动机辨识度、情绪方向、节奏重音是否清楚；忽略音色精致度与混音。
-- **骨架 / 粗编期**：重心在结构起伏、段落长度、核心声部职责与旋律/伴奏重拍咬合。
-- **编曲精修期**：重心在层次密度、留白呼吸、过渡衔接、声部是否打架或喧宾夺主。
-- **混音期**：重心在各声部前后距离、频段遮蔽、动态对比、空间统一感与换音源后的平衡。
-- **母带 / 交付期**：重心在最终响度、True Peak 安全余量、尾音截断、漏轨与跨设备听感。
+- **Idea / Melody**: Focus on motif identity, emotional direction, and rhythmic accents; ignore sound polish and mixing.
+- **Skeleton / Rough Arrangement**: Focus on energy arc, section lengths, core part roles, and melody-groove lock.
+- **Arrangement Polish**: Focus on layer density, breathing room, transitions, and competing/masking parts.
+- **Mixing**: Focus on front-to-back depth, frequency masking, dynamic contrast, shared space, and post-swap balance.
+- **Mastering / Delivery**: Focus on loudness, True Peak headroom, cut tails, missing tracks, and playback translation.
 
-顺带把**用户明确说过不要动的目标/已定风格方向**和**参考曲意图**整理成极简背景（不要塞进冗长的修改流水账和自我辩护）。
+Pass along only the **locked goals/style direction** and **reference intent** as brief context—leave out long edit logs and self-justifications.
 
-### 第二步：干净上下文子代理盲听给主观意见
+### Stage 2: Clean-Context Subagent Blind-Listens
 
-新开一个没有历史修改包袱的子代理，仅提供：
-- 当前制作阶段与本次评审方向；
-- 创作者的风格意图或参考曲方向（如有）；
-- 可听的音频文件 / 关键短样（以及必要的段落时间标记）。
+Spawn a fresh subagent with zero edit history, supplying only:
+- Current production stage and review focus;
+- Target style or reference intent (if any);
+- The playable audio clip(s) / key timestamps.
 
-要求子代理像第一次听这首歌的制作人一样，重点听：
-1. **全局听感**：整体情绪、能量曲线、是否抓耳或疲劳；
-2. **当前乐段**：正在打磨的这一段是否成立、主次是否清楚；
-3. **衔接关系**：段落进出、起承转合是否顺畅自然（有没有突兀断层、抢拍脱节或拖沓）。
+Ask it to listen like a first-time producer, covering:
+1. **Overall feel**: Emotional trajectory, energy curve, hooks, or listener fatigue;
+2. **Current section**: Whether the section being worked on lands cleanly with clear hierarchy;
+3. **Transitions**: Whether entries, exits, and energy handoffs flow naturally (no awkward drops, rushed joins, or dragging bars).
 
-*(若当前宿主不支持开启子代理，则降级为主会话先完成客观检查，再尽量撇开修改历史、按新鲜视角单独给出听感判断，并向用户坦白这是降级单会话评审。)*
+*(If the host cannot spawn subagents, degrade honestly: run objective checks first, then step back as cleanly as possible for a fresh subjective listen—and tell the user it is a single-session fallback.)*
 
-### 第三步：主会话客观核验与归因
+### Stage 3: Main Session Verifies Objectively & Attributes Root Causes
 
-拿到子代理的主观听感意见后，主会话对照工程事实与技术数据逐条核验，避免误判：
+Cross-check the subagent's subjective notes against actual project state and metrics to avoid false diagnoses:
 
-- **查技术硬伤**：漏轨、误静音/冻结、插件未加载或授权失效、导出截断、音量削波/True Peak 超线、明显频段堆叠。
-- **区分「谱面/结构问题」与「音源/表现力问题」（对新手尤其关键）**：
-  当子代理或用户觉得某段“薄、假、塑料、不够燃”时，先核对谱面与和声本身——**如果和弦、音符和节奏其实写对了，只是听起来薄或塑料，必须明确提醒用户“这很可能是当前占位音源、奏法触发或负载受限的问题，不是你写错了”**，避免新手盲目推翻好旋律。
-- **校准与呈现**：保留有工程依据的主观洞见，剔除或修正被事实证伪的猜测（例如“贝斯听不清”查出其实是轨道被静音或换音源后没校电平）。
+- **Check technical faults**: Missing tracks, accidental mutes/freezes, unloaded or locked plugins, truncated exports, clipping / True Peak overages, or obvious frequency pileups.
+- **Separate "score/writing issues" from "sound-source/expression issues" (critical for beginners)**:
+  When feedback says a part sounds "thin, fake, plastic, or weak," inspect the actual notes and chords first. **If the chords, notes, and rhythm are solid and the weakness comes from a placeholder instrument, trigger mode, or CPU load, state that explicitly**—stop beginners from tearing up good songwriting over a cheap sound source.
+- **Calibrate & present**: Keep well-grounded musical insights; discard guesses disproved by project facts (e.g., "bass disappeared" actually caused by a muted track or post-swap level drop).
 
-## 输出口径
+## Output Style
 
-**篇幅与格式不设硬边界**，由模型根据当前工程复杂程度、发现的问题轻重以及与用户磨合出的习惯自然决定。只需牢记：区分“主观听感建议”与“客观核验事实”，且明确哪些地方属于创作者个人审美选择（不强行按标准答案下判词）。
+**Set no hard cap on length or format.** Match the depth to the complexity of the project, the severity of findings, and the user's conversational habits. Simply keep **subjective listening notes** clearly separated from **verified objective facts**, and flag choices that are purely matters of personal taste.

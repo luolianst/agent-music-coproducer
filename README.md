@@ -1,70 +1,73 @@
-# agent-music-coproducer · 共创制作人
+English | [简体中文](README.zh-CN.md)
 
-面向不懂乐理的新手与音乐人的**跨 Agent、跨 DAW 人机协作音乐制作 Skill**。
+# agent-music-coproducer
 
-它不试图把 AI 变成一键生成整首歌的黑盒，也不把音乐创作塞进沉重的软件工程流水线；而是用极薄的底盘共识，帮助人与 Agent 在真实工程里顺手协作、保护心流，并在需要时给出清醒的听觉反馈。
+A **cross-Agent, cross-DAW co-production Skill** for music creators and non-musicians alike.
 
-## 核心设计理念
+It is not a one-click "prompt-to-song" slot machine, nor a bloated software-engineering pipeline bolted onto songwriting. It is a thin set of shared instincts that lets humans and AI Agents collaborate directly inside real DAW projects—protecting creative flow, giving honest ears when asked, and staying out of the way the rest of the time.
 
-1. **默认「共同制作人」**：根据用户的自然表达弹性切换协作深度——表达越具体，回应越聚焦；用户想讨论或求教时再自然展开。不推销模式问卷，不要求记口令。
-2. **音乐创作不同于软件工程**：音乐允许中间态的随机性与妥协。局部单听不出彩，合全配器往往画龙点睛；不要用代码强校验的思维去审判半成品。
-3. **极薄约束，靠磨合收敛**：只守住高代价底线（锁定区、听感变动确认、外部风险与封版）并纠偏 AI 常见的出厂坏习惯（盲目赞同、无视撤回机制强建副本）。步长、轮次、删减与篇幅都交给多轮对话自然对齐。
-4. **新鲜耳朵（Fresh Ears）`/review`**：平时不打断心流、不评价全局；用户主动触发 `/review` 时，由主会话定标进度，新开干净上下文的子代理盲听给主观意见，再由主会话对照工程事实做客观核验。
+## Core Design Principles
 
-## 目录结构（按需加载）
+1. **Co-producer by default**: Adapts depth naturally to how you speak. Specific instructions get focused execution; vague ideas or questions open up a collaborative conversation. No mode-selection questionnaires, no magic commands to memorize.
+2. **Music creation ≠ software engineering**: Code breaks if one semicolon is wrong; music lives on randomness and compromise. A phrase that sounds plain solo can make the whole band click. Never grade a rough draft with a compiler's mindset.
+3. **Thin boundaries, calibrated in dialogue**: Keep only the high-cost guardrails (locked sections, audible change confirmations, external risks, final sign-off) and counteract default LLM habits (blind praise, copying projects instead of using undo). Step size, retry count, cuts, and response length evolve organically over turns.
+4. **Fresh Ears `/review`**: Stays quiet on big-picture critique during active work. When you explicitly call `/review`, the main session sets the production stage, spawns a clean-context subagent to blind-listen for subjective impressions, and then verifies objectively against the project.
+
+## Repository Structure (Loaded on Demand)
 
 ```text
 agent-music-coproducer/
-├── LICENSE                       # 标准 MIT 开源许可证
-├── README.md
-├── SKILL.md                      # 极轻入口：角色、公理、4 条边界与按需路由
+├── LICENSE                       # Standard MIT License
+├── README.md                     # English homepage (this file)
+├── README.zh-CN.md               # Chinese overview
+├── SKILL.md                      # Ultra-thin entry point (42 lines) + routing
 ├── core/
-│   ├── collaboration.md          # 心流保护、局部直言与 4 项按需交接清单
-│   └── environment.md            # 环境能力识别与自然降级
+│   ├── collaboration.md          # Flow protection, local candor, 4-item handoff
+│   └── environment.md            # Capability probing & graceful degradation
 ├── workflows/
-│   ├── kickoff.md                # 从灵感、哼唱种子或半成品低摩擦起步
-│   ├── review.md                 # /review 三段式评审流程
-│   ├── sound-and-mixing.md       # 模糊听感排查顺序与音源介入时机
-│   ├── style-and-reference.md    # 参考曲对齐法（主）+ 原创极轻风格地图（兜底）
-│   └── delivery.md               # 导出与交付前底线核验
+│   ├── kickoff.md                # Low-friction start from hums, seeds, or drafts
+│   ├── review.md                 # 3-stage Fresh Ears /review workflow
+│   ├── sound-and-mixing.md       # Vague-feedback triage & sound-source timing
+│   ├── style-and-reference.md    # Reference-First + 7 zero-jargon style cards
+│   └── delivery.md               # Pre-export technical floor & editable backups
 ├── adapters/
-│   ├── generic-daw.md            # 通用 DAW 听音共创模式（不绑脆弱控制桥）
-│   ├── reaper.md                 # REAPER ReaScript/MCP 适配参考
-│   └── tsov.md                   # tsov 原生命令层/MCP 完整闭环适配
+│   ├── generic-daw.md            # Audio co-creation for FL/Cubase/Logic/Ableton
+│   ├── reaper.md                 # REAPER ReaScript/MCP closed-loop notes
+│   └── tsov.md                   # tsov native command-layer/MCP closed-loop
 ├── docs/
-│   ├── design-notes.md           # 设计讨论与决策演变记录（脱敏版）
-│   └── smoke-test.md             # 最小可用实测自检清单
+│   ├── design-notes.md           # Sanitized design discussion & rationale
+│   └── smoke-test.md             # Zero-cost verification checklist
 └── examples/
-    └── cases-sanitized.md        # 脱敏高频人机协作纠错案例
+    └── cases-sanitized.md        # 4 real-world troubleshooting cases (sanitized)
 ```
 
-## 安装与使用
+## Install & Use
 
-本包为纯文本 Markdown，零脚本依赖，符合 Agent Skills 规范。将整个 `agent-music-coproducer/` 目录放到对应 Agent 的技能目录即可（或在对话中直接引用 `SKILL.md`）：
+Pure Markdown, zero scripts, zero dependencies—compatible with the Agent Skills convention. Drop the `agent-music-coproducer/` folder into your Agent's skills directory (or reference `SKILL.md` directly in chat):
 
-- **Codex**：`.agents/skills/agent-music-coproducer/`（或用户级 skills 目录）
-- **Antigravity**：`.agents/skills/agent-music-coproducer/`（或本地全局 skills 目录）
-- **Claude Code**：`.claude/skills/agent-music-coproducer/`
-- **OpenCode**：`.opencode/skills/agent-music-coproducer/`
+- **Codex**: `.agents/skills/agent-music-coproducer/` (or user-level skills directory)
+- **Antigravity**: `.agents/skills/agent-music-coproducer/` (or local global skills directory)
+- **Claude Code**: `.claude/skills/agent-music-coproducer/`
+- **OpenCode**: `.opencode/skills/agent-music-coproducer/`
 
-### 常用自然开场示例
+> All mainstream Agents read these English skill instructions seamlessly and reply in whatever language you write in (English, Chinese, Japanese, etc.).
 
-- **起步**：`我录了一段副歌哼唱（准备给钢琴当旋律参考），先帮我听下怎么往下搭骨架。`
-- **日常微调**：`这段鼓有点赶，稍微松一点，但别动主旋律。`（此时 Agent 保持安静聚焦，不插播全局评审。）
-- **主动评审**：`/review`（主会话先定制作阶段 → 干净子代理盲听给意见 → 主会话对照工程做客观核验与谱面/音源归因。）
-- **按需交接**：`我要开新会话了，帮我写份交接。`（平时不自动创建交接目录，只在此时精炼输出 4 项关键记忆。）
+### Natural Opening Examples
 
-安装后，可参考 [docs/smoke-test.md](docs/smoke-test.md) 用一个 8–16 小节的测试小工程快速检验核心原则是否生效。
+- **Start from a seed**: `I hummed a chorus melody as a piano reference—help me sketch a groove under it.`
+- **Focused tweak**: `The drums feel slightly rushed here. Loosen them a touch, and don't touch the lead melody.` *(Stays focused; no unasked global review.)*
+- **On-demand review**: `/review` *(Main session sets stage → clean-context subagent blind-listens → main session verifies objectively & separates score vs sound-source issues.)*
+- **On-demand handoff**: `I'm opening a new session—write me a short handoff.` *(Never creates hidden handoff folders; outputs only 4 key facts when asked.)*
 
-## 跨 DAW 使用方式
+After installing, run [docs/smoke-test.md](docs/smoke-test.md) on a throwaway 8–16 bar sketch to confirm every core instinct fires properly.
 
-本包为纯文本 Markdown，零脚本依赖，符合 Agent Skills 规范，可按各 Agent 约定挂载或引用 `SKILL.md`：
+## Cross-DAW Approach
 
-- **在 `tsov`（或已接好成熟桥接的 REAPER）中**：走**完整闭环**——直接在原工程就地修改、复用宿主撤回/回档、通过局部/分轨渲染与电平分析跑通新鲜耳朵 `/review`。
-- **在 FL Studio / Cubase / Logic Pro / Ableton Live 等通用 DAW 中**：走**听音共创模式**——不强绑脆弱的第三方控制桥，由用户导出 10–30 秒短样或带声音录屏给 Agent 听审，需要加声部时由 Agent 提供可拖入的 MIDI 片段或极简操作建议。
+- **In `tsov` (or REAPER with a working script/MCP bridge)**: **Full closed loop**—edit in place, rely on native undo/rollback, render sections/stems, check levels, and run Fresh Ears `/review`.
+- **In FL Studio / Cubase / Logic Pro / Ableton Live**: **Audio co-creation mode**—no fragile UI injection bridges. Export a 10–30s WAV clip (or audio screen recording) for listening review, and receive drag-ready MIDI parts or brief manual steps.
 
-> 注：本目录为独立开源草案，不含任何私人工程素材、受版权保护的教材摘录或特定厂商推广清单。
+> Note: Contains no private project audio, copyrighted textbook excerpts, or vendor promotion lists.
 
-## 开源协议
+## License
 
-本项目采用标准 [MIT License](LICENSE)，兼容所有 Agent 与工具生态，无特定厂商或模型排他限制。
+Standard [MIT License](LICENSE)—compatible with every Agent and tool ecosystem, with zero vendor or model exclusions.

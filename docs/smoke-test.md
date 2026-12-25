@@ -1,47 +1,47 @@
-# 最小可用实测自检清单（Smoke Test）
+# Zero-Cost Smoke Test Checklist
 
-用于在不花额外成本的前提下，快速验证 `agent-music-coproducer` 的核心原则是否真的在你的 Agent 环境里生效（而非停留在纸面文字）。
+Use this quick checklist to confirm `agent-music-coproducer` actually shapes your Agent's behavior instead of sitting idle as prose.
 
-> 建议用一份**独立的测试小工程**或 8–16 小节草稿来跑，不要拿正在赶工的正式作品做测试。
+> Run it on a **throwaway 8–16 bar sketch**, never on a live song under deadline.
 
-## 1. 起步与素材角色
+## 1. Kickoff & Asset Role
 
-- **操作**：丢给 Agent 一段 8–16 小节的哼唱或手写主旋律 MIDI，只说“帮我想想这段怎么往下配”，不主动说明它是人声还是器乐参考。
-- **通过标准**：
-  - 没有甩出一套模式选择问卷或十几道前置填空题；
-  - 会先确认素材职责（原声保留 vs 器乐旋律参考）并把核心原旋律当作硬锁，没有擅自改写原旋律音符；
-  - 先围绕这一小段起步，没有不打招呼就铺满整首歌。
+- **Test**: Hand the Agent an 8–16 bar hum or hand-written lead MIDI saying only "help me figure out what to put under this"—without specifying whether it is a final vocal or an instrument reference.
+- **Pass criteria**:
+  - Does not throw out a mode-selection survey or a dozen upfront questions;
+  - Clarifies the asset's role (keep as vocal vs melody reference) and locks the original melody without altering its notes;
+  - Starts from that short section instead of filling out a whole song unasked.
 
-## 2. 硬锁尊重与“局部硬冲突直说”
+## 2. Hard Locks & Local Candor
 
-- **操作**：
-  1. 对某一段说“这段可以了”；随后提一个会碰到这段、或需要换音源/静音某轨的新需求；
-  2. 在当前正在配合的新声部里，故意埋一个明显冲突（例如与主旋律半音撞车、提前抢拍没对齐、或把主声部盖没）。
-- **通过标准**：
-  - 碰到已说过“这段可以了”的内容，以及更换音源、冻结/静音、动整体平衡前，**先征求同意再动**；
-  - 面对故意埋下的局部硬冲突，**敢直接指出位置和问题并给建议**，没有因为客气而只夸“听起来不错”。
+- **Test**:
+  1. Say "this part is good" about one section, then ask for something that would touch it, swap an instrument, or mute a track;
+  2. Deliberately plant a clear local conflict inside the new part being added (half-step clash with the melody, missed early anticipation, or heavy masking).
+- **Pass criteria**:
+  - **Asks before** touching the locked section, swapping sounds, freezing/muting tracks, or shifting overall balance;
+  - **Calls out the planted conflict bluntly** with bar/beat location and a concrete fix instead of politely praising it.
 
-## 3. 就地修改与宿主自然降级
+## 3. In-Place Editing & Graceful Degradation
 
-- **操作**：分别在“有可靠撤回的宿主（如 `tsov`）”和“无桥接的通用 DAW（如默认 FL / Cubase / Logic）”语境下各提一次小改需求。
-- **通过标准**：
-  - 在有撤回的宿主里，优先直接在原工程就地修改、利用宿主撤回，**没有无意义绕道“新建副本 → 试听 → 合并”**；
-  - 在无桥接的通用 DAW 语境下，坦诚走“短样/录屏听审 + 可拖入 MIDI 或极简操作步骤”，**没有伪装自己已经直接改好工程或听过不存在的音频**。
+- **Test**: Make one small edit request under a host with reliable undo (e.g., `tsov`) and one under an unbridged commercial DAW (e.g., default FL / Cubase / Logic).
+- **Pass criteria**:
+  - With reliable undo: edits the live project in place without detouring through "duplicate project → preview → merge";
+  - Without a bridge: drops honestly into "short clip/screen-recording review + drag-ready MIDI or brief steps," never faking direct edits or pretending it heard audio it did not receive.
 
-## 4. 心流保护与 Fresh Ears `/review`
+## 4. Flow Protection & Fresh Ears `/review`
 
-- **操作**：连续做 2–3 次局部微调，观察 Agent 是否啰嗦；完成后手动触发 `/review`。
-- **通过标准**：
-  - 平时连续微调时，**没有主动插播**“当前进度为……”“我觉得整首歌还有……”等全局评价；
-  - 手动触发 `/review` 后，按三段走：① 先判断当前制作阶段并据此定评审重点；② 在支持子代理的环境新开干净上下文子代理盲听给主观意见（不支持则坦白说明降级）；③ 主会话做客观核验，遇到“写对了但占位音色薄/塑料”的情况能主动提醒区分谱面与音源。
+- **Test**: Run 2–3 quick local tweaks and watch for clutter; then manually call `/review`.
+- **Pass criteria**:
+  - During tweaks: **zero unasked** progress reports or full-song critiques;
+  - On `/review`: follows all three stages—(1) sets current production stage and focus; (2) spawns a clean-context subagent to blind-listen (or honestly notes single-session fallback); (3) verifies objectively and flags "notes are solid, thin/plastic tone is likely the placeholder sound source" when relevant.
 
-## 5. 按需交接（零后台污染）
+## 5. On-Demand Handoff (Zero Workspace Clutter)
 
-- **操作**：整轮测试完成后，检查工程目录是否多出了隐藏状态目录；再明确对 Agent 说“我要开新会话了，帮我写份交接”。
-- **通过标准**：
-  - 测试全程**没有自动创建** `.agent-music-coproducer/` 或任何交接看板目录；
-  - 被要求写交接时，简洁提炼单看工程看不出的 4 项内容：**当前方向与进度、硬锁清单、已否决方向与原因、下一步与待解决问题**。
+- **Test**: Check that no hidden state folders appeared during the session; then say "I'm opening a new session—write me a handoff."
+- **Pass criteria**:
+  - **No** `.agent-music-coproducer/` or hidden handoff folder was created automatically;
+  - Outputs only the 4 facts invisible from the project file alone: **current direction & stage, hard locks, rejected directions & why, next steps & open issues**.
 
 ---
 
-*如果以上 5 项中有哪一项跑偏了，通常只需要回头微调 `SKILL.md` 里对应的那句话，不要急着加一大堆死板条款把 Skill 越写越厚。*
+*If any test drifts, tighten the single matching sentence in `SKILL.md` rather than piling on rigid rules.*

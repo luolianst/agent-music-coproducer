@@ -1,27 +1,27 @@
-# REAPER 适配（脚本/MCP 闭环参考）
+# REAPER Adapter (Script / MCP Closed Loop)
 
-除 `tsov` 外，REAPER 是目前传统商业 DAW 中最接近“完整 Agent 闭环”的宿主（依赖官方 ReaScript Lua/Python API，或社区开源桥接如 `reaper-mcp`）。
+Among traditional commercial DAWs, REAPER comes closest to a full Agent closed loop thanks to its official ReaScript Lua/Python API and community bridges such as `reaper-mcp`.
 
-## 1. 先探桥，再承诺动作
+## 1. Probe the Bridge Before Promising
 
-进入 REAPER 工程后，先确认当前实际可用的通道：
+On entering a REAPER session, verify what actually works right now:
 
-- **已接通 ReaScript / MCP 桥且可读写**：按下面纪律走就地修改与闭环验证；
-- **未接通桥接或只有只读能力**：自动退回 `adapters/generic-daw.md` 的听音共创模式，不强行编造无法执行的脚本命令，也不伪装已经改动了工程。
+- **ReaScript / MCP bridge connected with read/write**: Follow the in-place discipline below.
+- **No bridge or read-only access**: Fall back cleanly to `adapters/generic-daw.md` (audio co-creation mode). Never invent commands you cannot run or claim edits happened.
 
-## 2. 就地修改的撤销纪律
+## 2. In-Place Undo Discipline
 
-- REAPER 拥有成熟的工程撤销栈，但外部脚本必须主动配合：凡通过脚本写入轨道、MIDI、包络或参数，**必须显式成对包裹 `Undo_BeginBlock()` / `Undo_EndBlock(desc, -1)`**。尤其在长期驻留或 `defer` 异步脚本中，不显式闭合撤销块会导致用户无法一键撤回。
-- **锁定目标工程 Tab**：批量动作前确认当前操作的工程引用与目标一致，严禁跨工程 Tab 误改其他打开的项目。
-- **尊重硬锁与听感确认**：涉及已确认区、换音源、冻结/静音或调整整体平衡前，依然遵守 `SKILL.md` 先征求同意的原则。
+- REAPER has a rock-solid undo stack, but external scripts must cooperate: **wrap every scripted write to tracks, MIDI, envelopes, or parameters inside explicit `Undo_BeginBlock()` / `Undo_EndBlock(desc, -1)` pairs.** Especially in persistent or `defer` scripts, unclosed undo blocks break one-step rollback.
+- **Lock the target project tab**: Confirm the active project reference matches the intended song before batch changes—never mutate another open tab by mistake.
+- **Respect locks & audible changes**: Keep asking before touching hard-locked parts, swapping instruments, freezing/muting tracks, or changing overall mix balance.
 
-## 3. 渲染后必须核实落盘
+## 3. Verify Rendered Files on Disk
 
-- 通过设定渲染范围/选项并调用渲染 Action 时，**Action 返回成功不等于渲染已经写完、也不等于所有插件都出了声**。
-- 渲染完成后，务必读回核验：目标音频文件已存在且时间戳更新、时长与设定区间吻合、电平非全静音且无异常削波。
-- 如出现个别采样库未预热或需手动解锁弹窗，直接交由用户介入处理，不死循环重试。
+- Setting render options and firing a render Action returning "success" **does not prove writing finished or every plugin produced audio**.
+- After rendering, verify the target file exists with an updated timestamp, expected duration, non-silent signal, and no unexpected clipping.
+- If a sample library has not finished loading or shows an unlock dialog, hand it to the human instead of retrying blindly.
 
-## 4. 节省上下文
+## 4. Save Context Tokens
 
-- 大型 `.rpp` 工程文件包含海量插件状态与包络数据，**不要把整份工程文件全文塞进上下文**。
-- 优先通过脚本或工具按需查询目标轨道、选区时间范围和相关 MIDI/FX 摘要；需要对比听感时，导出局部短样交由用户或干净上下文子代理盲听 `/review`。
+- Large `.rpp` project files embed huge plugin state blobs—**never dump the entire `.rpp` into context**.
+- Query only the needed tracks, time selection, MIDI, or FX summaries via script/tool. Export short local clips for user auditions or clean-context `/review`.

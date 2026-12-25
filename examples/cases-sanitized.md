@@ -1,39 +1,39 @@
-# 脱敏人机协作纠错案例（可选参考）
+# Sanitized Human-AI Collaboration Cases (Optional Reference)
 
-以下案例提炼自真实的多轮人机协作音乐制作过程，已完全去除个人标识、路径与工程私有细节，仅保留可跨 DAW、跨风格迁移的判断思路。日常微调无需主动加载，仅在排查类似症状或理解协作边界时参考。
-
----
-
-### 案例 1：伴奏机械按整拍网格铺，没跟上人声的切分与抢拍
-
-- **现象**：创作者手改了一段旋律后，觉得新配上去的和弦和鼓“怎么听怎么别扭、像在各玩各的”。
-- **常见错误直觉**：以为旋律写飘了，或者反复微调鼓音色和混响。
-- **真实根因**：旋律里有大量切分音和提前半拍进下一小节的跨小节延音（抢拍）；Agent 却机械照搬每一小节第一拍/第三拍的整拍网格切和弦、砸底鼓，造成“人声已抢拍、伴奏晚半拍才跟上”。
-- **解决思路**：按细分拍位逐小节看清旋律的**真实起音、重音与跨小节延音**，把和弦切换、贝斯根音与重击同步对齐到真实的抢拍落点，小节第一拍反而留白或延音呼吸。
+Distilled from real multi-turn production sessions with all personal details, file paths, and private song metadata stripped—keeping only transferable DAW-agnostic instincts. Skip during routine tweaks; consult when diagnosing similar symptoms.
 
 ---
 
-### 案例 2：换了个更好的钢琴音源，结果副歌里“钢琴不见了”
+### Case 1: Grid-Locked Accompaniment Missing Vocal Syncopation & Anticipations
 
-- **现象**：混音阶段更换钢琴音源后，创作者听完立刻反馈“副歌感觉听不见钢琴了”。
-- **常见错误直觉**：怀疑漏写了 MIDI 音符，或者以为新音源音质差、急着继续换第三个插件。
-- **真实根因**：谱面和音符完全没问题，只是新旧音源的固有响度和频段厚度差异很大，直接沿用旧推子位置导致钢琴在密集副歌里被其他声部遮蔽。
-- **解决思路**：先核对谱面与实际发声确认无漏音，再用短样对比按段落重校钢琴增益（例如先抬升被埋没的副歌段落，听完再微调回落到自然融合的位置）。
-
----
-
-### 案例 3：写了音符却不出声，或声音发假/像廉价电子琴
-
-- **现象**：明明钢琴卷帘里有音符，回放却没声、或者连续扫弦糊成了一个长音；另一种情况是某乐器实时回放越来越糊、充满杂音，看起来像“音色太差”。
-- **常见错误直觉**：重写旋律、胡乱加 EQ、或者马上让用户去买昂贵音源库。
-- **真实根因**：往往是插件层与触发语义问题——比如吉他扫弦模式未启用/音区超限/门长太短只出音头；低音音符误触了弦乐插件的切换键（keyswitch）导致持续静音；或者物理建模音源多实例实时负载过高（而离线导出其实音质正常）。
-- **解决思路**：**先排发声与宿主状态（实时 vs 离线、插件状态、授权解锁、键位/音域/触发模式）**，再谈换预设或换音源。遇到需人工点开的解锁窗口，直接请人介入。
+- **Symptom**: After the creator edits a melody, the newly added chords and drums feel disconnected—"like two tracks playing past each other."
+- **Common wrong instinct**: Assuming the melody drifted off-beat, or endlessly tweaking drum tones and reverb.
+- **Root cause**: The melody uses syncopation and half-beat anticipations tying across barlines, while the Agent stamped chord changes and kicks strictly on beats 1 and 3—making the band arrive half a beat late.
+- **Fix**: Inspect the melody's **real note onsets, accents, and tied sustains** bar by bar; move chord changes, bass roots, and downbeat hits onto the true anticipation beats and let beat 1 breathe.
 
 ---
 
-### 案例 4：越叠越厚反倒呆板，以及反复调不通的段落果断做减法
+### Case 2: Swapped to a Better Piano—and It "Disappeared" in the Chorus
 
-- **现象**：想让段落更“宏大/炸裂/紧张”，结果叠了多层同音域声部与重效果后，听起来反而发闷、呆板、挤在一起；或者某个创意音效连试多轮始终别扭（例如警报音效怎么调都“像人在哭”）。
-- **常见错误直觉**：继续往上叠新轨，或者在死胡同里沉没成本越投越多、反复微调同一参数。
-- **真实根因**：厚度来自**音区拉开与层次对比**（如向下扩八度、控制留白与前中后景），不是把声部挤在同一个频段齐砸；某些创意元素本身与整曲叙事不再契合时，精修也救不回来。
-- **解决思路**：遇到“厚但呆板”，先做减法、拉开音区和空间层次；遇到连续试错仍不对味且边际收益越来越低的段落，大方把“去掉这段、保留废案、另找更贴合的主体”摆上台面交给创作者拍板。
+- **Symptom**: Right after upgrading to a richer piano plugin during mixing, the creator says, "I can't hear the piano in the chorus anymore."
+- **Common wrong instinct**: Blaming missing MIDI notes, or swapping to a third piano plugin immediately.
+- **Root cause**: The MIDI notes were intact; the new instrument simply had a different inherent loudness and tonal curve, so leaving the old fader value buried it inside a dense chorus.
+- **Fix**: Confirm notes and actual output first, then rebalance the piano gain per section using short clips (push the buried chorus back up, listen, and settle it cleanly into the mix).
+
+---
+
+### Case 3: Notes Present Yet Silent, or Fake / Toy-Like Tone
+
+- **Symptom**: Notes show clearly in the piano roll yet produce silence or smeared sustain; or a track crackles and degrades in real time like a "bad plugin."
+- **Common wrong instinct**: Rewriting chords, stacking random EQ, or recommending expensive new sample libraries.
+- **Root cause**: Plugin/trigger semantics—for example, disabled guitar strum mode, notes outside playable range, too-short gate length firing only attack blips; a low note hitting a string **keyswitch** and locking the patch silent; or heavy real-time CPU load on physical-modeling instruments (while offline renders sound clean).
+- **Fix**: **Check output and host state first (real-time vs offline, plugin load, unlock popup, range/keyswitch/trigger mode)** before touching presets or buying instruments. Hand manual unlock dialogs straight to the human.
+
+---
+
+### Case 4: Stacking Layers Sounds Duller—and Knowing When to Cut
+
+- **Symptom**: Trying to make a section sound "bigger / heavier / tenser" by stacking instruments and reverb makes it muddy, stiff, and cramped; or a creative FX sound stays awkward after many rounds of tweaking (e.g., an alarm synth that "sounds like someone crying").
+- **Common wrong instinct**: Adding even more layers, or sinking endless turns into polishing a dead-end element.
+- **Root cause**: Real bigness comes from **register spread and contrast** (widening octaves, clearing space, front-to-back depth), not cramming voices into the same band; some ideas simply clash with the song's emotion no matter how polished.
+- **Fix**: When thick sounds dull, subtract first and open octaves. When repeated tweaks keep yielding diminishing returns, put "cut it, archive the idea, try a better-fitting centerpiece" plainly on the table for the creator to call.

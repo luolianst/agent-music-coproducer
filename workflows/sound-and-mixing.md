@@ -1,46 +1,46 @@
-# 模糊听感排查与音源介入时机
+# Sound Troubleshooting & Instrument-Swap Timing
 
-用户很少会直接说“300Hz 堆积了”或“门长触发错误”，更常说的是“太塑料”“假”“不够燃”“太厚”“听不清”“怪怪的”。不要把这些话当成固定参数查表，也不要一听到“不好听”就建议买新音源或推翻旋律。
+Creators rarely say "there's a 300Hz buildup" or "wrong strum gate length." They say "too plastic," "fake," "not hitting hard," "muddy," "can't hear it," or "something feels weird." Never treat vague words as rigid EQ lookup tables, and never jump straight to buying new plugins or rewriting the melody.
 
-> **说明**：本文件故意**不写死具体插件产品表或限免活动名单**（生态与价格变化太快）。确实需要寻找替代音源时，结合用户当前的预算、系统、宿主与风格需求实时检索和筛选即可。
+> **Note**: This document intentionally **omits specific plugin product lists and freebie tables**—ecosystems and pricing shift constantly. When a replacement sound is truly needed, search fresh based on the user's budget, OS, DAW, and genre.
 
-## 1. 先问两个定位问题
+## 1. Ask Two Narrowing Questions First
 
-1. **是哪一段、哪个声音不对？**（请用户指出大致时间点或声部；说不清时先一起圈定一小段试听。）
-2. **单独听不对，还是放进全曲一起听才不对？**（这一步就能砍掉一半误诊。）
+1. **Where does it feel off, and which sound is it?** (Ask for a rough timestamp or part; if unsure, loop a short slice together.)
+2. **Does it sound wrong solo, or only in the full mix?** (This alone eliminates half of all misdiagnoses.)
 
-## 2. 按轻量顺序分流排查
+## 2. Lightweight Triage Order
 
-不需要每次机械跑完所有步骤，按现象就近切入：
+Jump straight to the layer matching the symptom—no need to tick every box mechanically:
 
-1. **先排实际发声与宿主状态**
-   - 有没有误静音、路由断链、MIDI 通道错误、导出漏轨？
-   - 插件是否正常加载、授权弹窗是否需要人工解锁？
-   - 实时播放卡顿/劣化时，对比离线渲染是否正常——不要因为实时负载问题误判谱面或音色。
-   - 有没有误触插件的切换键（keyswitch）导致整段音色锁死或无声？
-2. **单听就不对 → 先看奏法与音符写法，再看音源本体**
-   - 音域是否超出当前乐器/免费音源的可奏范围？
-   - 连续短音是真想断奏，还是扫弦/触发模式没设对、门长太短只响了音头？
-   - 力度是否全一样、毫无呼吸起伏？
-   - 以上都正常且声音仍达不到目标，再考虑调预设或换音源。
-3. **单听还行、合奏一团糟 → 优先查音域、角色与平衡（常常要做减法）**
-   - 是不是好几条轨道挤在同一个音域、抢同一个主奏职责？
-   - 试着把冗余铺底静音、拉开八度、让次要声部退回休止处填空，而不是再叠一层。
-   - 刚换完音源后，声音“突然消失”或“爆冲”，往往是不同音源的固有响度差与频段分布变了，按段落重新校准平衡即可。
-4. **“高潮不够燃 / 呆板 / 没情绪” → 优先查对比与留白**
-   - 前一段和这一段是不是一样厚、一样密？没有铺垫和呼吸，再响也不震撼。
-   - 对比时尽量**等响度**（别把“更响”误判成“更好听”）。
-   - 如果一个元素连试多次都不对味，考虑留白、减法或直接换方向，不必迷信沉没成本。
+1. **Verify real output & host state first**
+   - Accidental mute, broken routing, wrong MIDI channel, or missing track on export?
+   - Plugin loaded properly, or sitting on an activation/unlock popup?
+   - If real-time playback crackles or degrades, compare against an offline render before blaming the score or patch.
+   - Did a low note accidentally hit a keyswitch and lock/silence the track?
+2. **Bad in solo → Check articulation & MIDI before blaming the plugin**
+   - Are notes outside the playable range of the instrument/free library?
+   - Are choppy notes intentional staccato, or just the wrong strum/trigger mode or too-short gate length?
+   - Are velocities completely flat with zero phrasing dynamics?
+   - Only after those look right—and the tone still falls short—consider presets or a different instrument.
+3. **Fine in solo, messy in the mix → Check registers, roles & balance (often subtract)**
+   - Are multiple tracks crowding the same register and fighting for the lead role?
+   - Try muting a redundant pad, spreading octaves, or moving support parts into the gaps instead of stacking another layer.
+   - Right after swapping an instrument, sudden "disappearance" or "spiking" is usually just inherent loudness and spectrum mismatch—rebalance per section.
+4. **"Chorus feels flat / stiff / lifeless" → Check contrast & breathing room**
+   - Is the section right before it just as thick and busy? Without restraint and release, louder never feels bigger.
+   - Compare **loudness-matched** (do not mistake "louder" for "better").
+   - If one element keeps fighting you after multiple tweaks, try removing it, leaving space, or pivoting cleanly rather than chasing sunk cost.
 
-## 3. 音源介入时机（什么时候该换，什么时候别折腾）
+## 3. When to Swap Sounds (and When to Leave Them Alone)
 
-- **旋律与骨架阶段**：默认用现有中性、低负载音色快速确认旋律走向和段落结构。声音“一般”但能听清节奏和音高时，**别急着挑音源打断心流**。
-- **需要提前定下的例外**：核心音色本身参与创作表达时，可以早点定下关键的 2–4 个声音：
-  - **电子 / Bass 类**：主奏与低音的音色包络、调制律动本身就是作品灵魂；
-  - **乐队 / 摇滚 / J-Pop**：鼓、贝斯、吉他（尤其扫弦触发和音域）直接决定写法能不能成立；
-  - **管弦 / 影视配乐**：必要奏法（连奏、短弓、强弱表情）决定乐谱怎么写。
-- **替换纪律**：
-  - **更换音源、冻结/静音轨道、动整体平衡前，先征求用户同意**。
-  - 优先用用户已有的合法音源和预设解决；确认现有资源真的卡住表现力或稳定性后，再给出少量候选（并说明授权/负载/操作门槛）。
-  - 换成新音源后，记得提醒按段落复核响度与合奏关系，不要机械沿用旧推子位置。
-  - 达到“足够表达当下意图”即可停下继续推进，不把堆砌音源当作完工标准。
+- **Melody & skeleton stage**: Use quick, neutral, low-CPU sounds to confirm pitch, rhythm, and form. If it communicates clearly—even if plain—**do not interrupt flow to plugin-hunt**.
+- **Exceptions worth locking early** (when the sound itself shapes how you write):
+  - **Electronic / Bass**: Envelopes, modulation, and bass texture *are* the hook and groove.
+  - **Band / Rock / J-Pop**: Drums, bass, and guitar (especially strum triggers and playable range) dictate whether the written pattern works.
+  - **Orchestral / Cinematic**: Key articulations (legato, spiccato, expression dynamics) determine how parts must be scored.
+- **Swap discipline**:
+  - **Ask before swapping instruments, freezing/muting tracks, or shifting overall mix balance.**
+  - Exhaust legal instruments and presets the user already owns first. Only recommend new options once existing ones truly bottleneck expression or stability (noting license/CPU/setup trade-offs).
+  - After every swap, re-check section balance instead of trusting old fader positions.
+  - Stop once a sound serves the moment—collecting plugins is not finishing the song.
